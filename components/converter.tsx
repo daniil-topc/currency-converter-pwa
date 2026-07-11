@@ -44,7 +44,7 @@ function formatNumber(n: number, maxDigits = 2): string {
 export function Converter() {
   const [amount, setAmount] = useState('100')
   const [from, setFrom] = useState('USD')
-  const [to, setTo] = useState('RUB')
+  const [to, setTo] = useState('USD')
 
   const { data, error, isLoading } = useSWR<RatesResponse>(RATES_URL, fetcher, {
     revalidateOnFocus: false,
