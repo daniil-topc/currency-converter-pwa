@@ -7,19 +7,22 @@ import './globals.css'
 const _geistSans = Geist({ subsets: ['latin'] })
 const _geistMono = Geist_Mono({ subsets: ['latin'] })
 
+// Metadata paths are not automatically prefixed with basePath, so add it manually
+const basePath = process.env.GITHUB_PAGES === 'true' ? '/currency-converter-pwa' : ''
+
 export const metadata: Metadata = {
   title: 'Kurs — Конвертер валют',
   description: 'Быстрый конвертер валют с актуальными курсами. Работает офлайн.',
   generator: 'v0.app',
-  manifest: '/manifest.webmanifest',
+  manifest: `${basePath}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'Kurs',
   },
   icons: {
-    icon: [{ url: '/icons/icon-192.png', type: 'image/png' }],
-    apple: '/icons/icon-192.png',
+    icon: [{ url: `${basePath}/icons/icon-192.png`, type: 'image/png' }],
+    apple: `${basePath}/icons/icon-192.png`,
   },
 }
 

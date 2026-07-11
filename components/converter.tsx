@@ -12,7 +12,18 @@ type RatesResponse = {
   updatedAt: string
 }
 
-const fetcher = (url: string) => fetch(url).then((r) => r.json())
+const RATES_URL = 'https://open.er-api.com/v6/latest/USD'
+
+const fetcher = async (url: string): Promise<RatesResponse> => {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error('Failed to fetch rates')
+  const data = await res.json()
+  return {
+    base: 'USD',
+    rates: data.rates,
+    updatedAt: data.time_last_update_utc,
+  }
+}
 
 const POPULAR_PAIRS: [string, string][] = [
   ['USD', 'RUB'],
@@ -35,7 +46,7 @@ export function Converter() {
   const [from, setFrom] = useState('USD')
   const [to, setTo] = useState('RUB')
 
-  const { data, error, isLoading } = useSWR<RatesResponse>('/api/rates', fetcher, {
+  const { data, error, isLoading } = useSWR<RatesResponse>(RATES_URL, fetcher, {
     revalidateOnFocus: false,
     dedupingInterval: 60_000,
   })
